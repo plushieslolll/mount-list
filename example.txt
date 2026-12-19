@@ -1,0 +1,2 @@
+dev / ext4 rw,relatime 0 0
+dvd /media/Live\040Disk iso9660 ro,nosuid 0 0
