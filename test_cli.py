@@ -15,6 +15,10 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_input_boundaries(self):
+        self.check([], 'dev /a\\011b ext4 rw', 'rw ext4 /a\tb')
+        self.check([], 'dev /a\\134011b ext4 ro', 'ro ext4 /a\\011b')
+
     def test_examples(self):
         self.check(['--readonly'], 'a / ext4 rw 0 0', '')
         self.check([], 'd /a\\040b x ro 0 0', 'ro x /a b')
