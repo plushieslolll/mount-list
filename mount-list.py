@@ -14,5 +14,5 @@ for line in sys.stdin:
     ro = 'ro' in opts.split(',')
     if args.readonly and not ro:
         continue
-    path = re.sub(r'\\(040|134)',lambda m: chr(int(m[1],8)),path)
+    path = re.sub(r'\\(040|011|134)',lambda m: chr(int(m[1],8)),path)
     print('ro' if ro else 'rw',fs,path)
